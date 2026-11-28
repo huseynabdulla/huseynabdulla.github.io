@@ -295,13 +295,6 @@ a:hover { color: var(--orange-text); }
   font-weight: 700;
   text-anchor: middle;
 }
-.tri-center-label {
-  font-family: var(--sans);
-  font-size: 15.5px;
-  font-weight: 500;
-  fill: var(--muted);
-  text-anchor: middle;
-}
 
 @keyframes tri-pop  { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
 @keyframes tri-draw { to { stroke-dashoffset: 0; } }
