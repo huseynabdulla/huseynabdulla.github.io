@@ -225,7 +225,7 @@ a:hover { color: var(--orange-text); }
   display: block;
   width: min(100%, 25rem);
   height: auto;
-  margin: 0 0 2.25rem -0.75rem;
+  margin: 0 auto 2.25rem;
   overflow: visible;
 }
 .tri-edge {
@@ -702,7 +702,7 @@ address { font-style: normal; line-height: 1.55; }
   .rail-links { display: none; }
 
   .content { padding-top: 3rem; }
-  .tri { width: min(100%, 20rem); margin: 0 auto 1.75rem 0; }
+  .tri { width: min(100%, 20rem); margin: 0 auto 1.75rem; }
   .intro { padding-bottom: 3.5rem; }
   .section { padding: 3.5rem 0; }
   h2 { font-size: 1.875rem; }
@@ -732,3 +732,123 @@ address { font-style: normal; line-height: 1.55; }
   .section { padding: 1.5rem 0; break-inside: avoid-page; }
   a { color: #000; }
 }
+
+/* ==========================================================================
+   Scenes between sections: a product's journey from factory to returns and
+   back into the loop. Markup holds each scene's final composition; while a
+   scene is on screen it gets .is-playing and its parts animate into place.
+   .is-armed (added by JS) holds the start positions until it plays.
+   ========================================================================== */
+.section:has(+ .scene) { border-bottom: 0; padding-bottom: 2.5rem; }
+.scene + .section { padding-top: 3.25rem; }
+
+.scene svg {
+  display: block;
+  width: 100%;
+  max-width: calc(var(--measure) + 4rem);
+  height: auto;
+  overflow: hidden;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scene .fp { fill: var(--paper); }
+.scene .fo { fill: var(--orange); }
+.scene .fs { fill: var(--orange-soft); }
+.scene .fi { fill: var(--ink); stroke: none; }
+.scene .ns { stroke: none; }
+.scene .so { stroke: var(--orange); }
+.scene .thin { stroke-width: 1.4; }
+.scene .thick { stroke-width: 3; }
+.scene .tape { stroke: var(--paper); stroke-width: 2; }
+.scene .tape.thin { stroke-width: 1.3; }
+.scene .arc { fill: none; stroke-width: 2.4; }
+.scene .gear { stroke: var(--orange); stroke-width: 4; stroke-linecap: butt; stroke-dasharray: 2.95 2.95; }
+.scene .ground { stroke: var(--rule); stroke-width: 1.5; }
+.scene .road { stroke: var(--rule); stroke-width: 2; stroke-dasharray: 10 12; }
+.scene .puff { opacity: 0.55; }
+.scene .carry { opacity: 0; }
+.scene .refurb { opacity: 0; }
+.scene .unloaded { opacity: 0; }
+.scene .deliver { opacity: 0; transform-box: fill-box; transform-origin: center bottom; }
+.scene .sc-text {
+  font-family: var(--sans);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--orange-text);
+  stroke: none;
+  text-anchor: middle;
+}
+.scene .sc-text-ink { fill: var(--ink); font-size: 12px; }
+
+.scene .pop,
+.scene .spin,
+.scene .wheel,
+.scene .leg { transform-box: fill-box; }
+.scene .pop, .scene .spin, .scene .wheel { transform-origin: center; }
+.scene .leg { transform-origin: top center; }
+
+/* Start positions, held until the scene plays */
+.scene.is-armed:not(.is-playing) .mv      { transform: translate(var(--dx, 0), var(--dy, 0)); }
+.scene.is-armed:not(.is-playing) .pop,
+.scene.is-armed:not(.is-playing) .handoff,
+.scene.is-armed:not(.is-playing) .appear,
+.scene.is-armed:not(.is-playing) .tag     { opacity: 0; }
+.scene.is-armed:not(.is-playing) .carry   { opacity: 1; }
+.scene.is-armed:not(.is-playing) .unloaded { opacity: 1; }
+.scene.is-armed:not(.is-playing) .refurb  { transform: translateX(-278px); opacity: 1; }
+
+/* Playing */
+.scene.is-playing .mv {
+  animation: sc-move var(--dur, 3s) cubic-bezier(.45, 0, .25, 1) var(--delay, 0s) both;
+}
+.scene.is-playing .mv.lin { animation-timing-function: linear; }
+.scene.is-playing .mv .wheel { animation: sc-spin 0.55s linear var(--delay, 0s) 5; }
+.scene.is-playing .walk .leg-a { animation: sc-swing-a 0.25s ease-in-out var(--delay, 0s) var(--steps, 10) alternate; }
+.scene.is-playing .walk .leg-b { animation: sc-swing-b 0.25s ease-in-out var(--delay, 0s) var(--steps, 10) alternate; }
+.scene.is-playing .walk .carry { animation: sc-carry 3.05s linear var(--delay, 0s) both; }
+.scene.is-playing .handoff {
+  animation: sc-move var(--dur) ease-out var(--delay) both, sc-fade-in 0.15s var(--delay) both;
+}
+.scene.is-playing .mv.appear {
+  animation: sc-move var(--dur) linear var(--delay) both, sc-fade-in 0.3s var(--delay) both;
+}
+.scene.is-playing .pop { animation: sc-pop 0.55s cubic-bezier(.3, 1.5, .5, 1) var(--delay, 0s) both; }
+.scene.is-playing .spin { animation: sc-spin 1s ease-in-out var(--delay, 0s) both; }
+.scene.is-playing .puff { animation: sc-puff 2s ease-out calc(var(--i) * 0.55s) 3; }
+.scene.is-playing .unloaded { animation: sc-out 0.15s linear var(--delay) both; }
+.scene.is-playing .deliver { animation: sc-deliver var(--dur) linear var(--delay) both; }
+.scene.is-playing .refurb {
+  animation: sc-refurb var(--dur) ease-in-out var(--delay) both,
+             sc-out 0.2s linear calc(var(--delay) + var(--dur) + 0.15s) both;
+}
+.scene.is-playing .refurb .tag { animation: sc-tag var(--dur) linear var(--delay) both; }
+
+@keyframes sc-move    { from { transform: translate(var(--dx, 0), var(--dy, 0)); } }
+@keyframes sc-fade-in { from { opacity: 0; } }
+@keyframes sc-out     { from { opacity: 1; } to { opacity: 0; } }
+@keyframes sc-pop     { from { opacity: 0; transform: scale(0.2); } 70% { transform: scale(1.12); } }
+@keyframes sc-spin    { to { transform: rotate(360deg); } }
+@keyframes sc-swing-a { from { transform: rotate(16deg); } to { transform: rotate(-16deg); } }
+@keyframes sc-swing-b { from { transform: rotate(-16deg); } to { transform: rotate(16deg); } }
+@keyframes sc-carry   { 0%, 99% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes sc-puff    { 0% { opacity: 0; transform: translateY(8px); } 40% { opacity: 0.9; } 100% { opacity: 0; transform: translateY(-14px); } }
+@keyframes sc-refurb  {
+  0%       { transform: translateX(-278px); }
+  35%, 60% { transform: translateX(-131px); }
+  100%     { transform: none; }
+}
+@keyframes sc-deliver {
+  0%       { opacity: 0; transform: translateX(var(--dx)); }
+  6%       { opacity: 1; }
+  65%, 78% { opacity: 1; transform: none; }
+  100%     { opacity: 0; transform: scale(0.6); }
+}
+@keyframes sc-tag     { 0%, 62% { opacity: 0; } 72%, 100% { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .scene * { animation: none !important; }
+}
+@media print { .scene { display: none; } }

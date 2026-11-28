@@ -230,3 +230,24 @@
   }
   setTimeout(step, startDelay);
 })();
+
+// Scenes between sections: play when scrolled into view, reset once fully
+// out of view so they play again next time. With "reduce motion" on, they
+// simply show the finished scene.
+(function () {
+  var scenes = document.querySelectorAll(".scene");
+  if (!scenes.length || !("IntersectionObserver" in window)) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.intersectionRatio >= 0.5) e.target.classList.add("is-playing");
+      else if (!e.isIntersecting) e.target.classList.remove("is-playing");
+    });
+  }, { threshold: [0, 0.5] });
+
+  scenes.forEach(function (s) {
+    s.classList.add("is-armed");
+    io.observe(s);
+  });
+})();
