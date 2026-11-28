@@ -3,26 +3,26 @@
 Personal academic website of Huseyn Abdulla, hosted on GitHub Pages from the repository `huseynabdulla/huseynabdulla.github.io`. Plain HTML, CSS and a little JavaScript, no build step.
 
 ```
-index.html            the whole site (one scrolling page)
-assets/css/style.css  colors (UT Orange, White, Smokey), fonts and layout
-assets/js/main.js     mobile menu, nav highlighting, typing effect, comments carousel
-images/headshot.jpg   portrait
-favicon.svg           browser tab icon
-404.html              "page not found" page
+index.html      the whole site (one scrolling page)
+style.css       colors (UT Orange, White, Smokey), fonts and layout
+main.js         mobile menu, nav highlighting, typing effect, comments carousel
+headshot.jpg    portrait
+favicon.svg     browser tab icon
+404.html        "page not found" page
 research.html, teaching.html, honors.html, on-media.html, contact.html, home.html
-                      redirect old Google Sites links (/research etc.) to the matching section
-.nojekyll             tells GitHub to serve the files as-is
+                redirect old Google Sites links (/research etc.) to the matching section
 ```
+
+All files sit at the top level of the repository; there are no folders.
 
 ---
 
 ## 1. Upload the files
 
-1. Unzip `huseynabdulla-site.zip`. You get a folder with the files listed above, plus two subfolders: `assets` and `images`.
+1. Unzip `huseynabdulla-site.zip`. You get a folder with the files listed above.
 2. Go to https://github.com/huseynabdulla/huseynabdulla.github.io
 3. Click **Add file → Upload files**.
 4. Open the unzipped folder, select **everything inside it** (not the folder itself), and drag it onto the upload area. Folders upload with their contents.
-   - `.nojekyll` is a hidden file. On a Mac, press **Cmd + Shift + .** in Finder to show hidden files. On Windows, tick **View → Show → Hidden items** in File Explorer.
 5. Type a short message such as `New website`, keep **Commit directly to the main branch** selected, and click **Commit changes**.
 
 `index.html` must be at the top level of the repository, next to `README.md`, not inside a subfolder.
@@ -65,4 +65,4 @@ Click `index.html` in the repository, then the pencil icon to edit. Click **Comm
 - **Add a media mention:** copy one `<li>…</li>` block in "In the media", paste it at the top, and edit it.
 - **Add a student comment:** copy one `<figure class="quote" …>…</figure>` block in Teaching. The counter updates automatically.
 - **Add your CV:** upload `cv.pdf` to the repository, then in `index.html` delete the `<!--` and `-->` around the line mentioning `cv.pdf`.
-- **Change colors or fonts:** edit the values at the top of `assets/css/style.css`.
+- **Change colors or fonts:** edit the values at the top of `style.css`.

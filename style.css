@@ -555,6 +555,10 @@ h2 + h3 { margin-top: 0; }
 .carousel-btn:disabled { opacity: 0.35; cursor: default; border-color: var(--rule); background: var(--paper); }
 .carousel-btn svg { width: 1rem; height: 1rem; }
 .carousel-count { min-width: 3.5rem; text-align: center; font-variant-numeric: tabular-nums; }
+.carousel-play { margin-left: 0.5rem; }
+.carousel-play .icon-play { display: none; }
+.carousel-play.is-paused .icon-play { display: block; }
+.carousel-play.is-paused .icon-pause { display: none; }
 
 /* Honors */
 .honors { max-width: calc(var(--measure) + 4rem); }

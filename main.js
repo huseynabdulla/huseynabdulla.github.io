@@ -80,8 +80,11 @@
   });
 })();
 
-// Student comments carousel: buttons step one comment at a time (wrapping
-// around at the ends); swiping and trackpad scrolling also work.
+// Student comments carousel: rotates to the next comment every 3 seconds.
+// Rotation pauses while the mouse is over it, while it has keyboard focus,
+// when it's scrolled out of view, or when the visitor presses Pause.
+// With "reduce motion" turned on it starts paused. Buttons, swiping and
+// trackpad scrolling also move between comments.
 (function () {
   "use strict";
   var carousel = document.querySelector(".carousel");
@@ -89,8 +92,12 @@
   var track = carousel.querySelector(".carousel-track");
   var slides = track.querySelectorAll(".quote");
   var count = carousel.querySelector(".carousel-count");
+  var playBtn = carousel.querySelector(".carousel-play");
   var total = slides.length;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var INTERVAL = 3000;
+
+  var playing = !reduce, hovering = false, focused = false, visible = false, timer = null;
 
   slides.forEach(function (s, i) { s.setAttribute("aria-label", (i + 1) + " of " + total); });
 
@@ -98,18 +105,55 @@
     return Math.round(track.scrollLeft / track.clientWidth);
   }
   function go(i) {
+    var from = current();
     var n = (i + total) % total;
-    track.scrollTo({ left: n * track.clientWidth, behavior: reduce ? "auto" : "smooth" });
+    // Jump straight across when wrapping, instead of sliding past every comment
+    var wraps = Math.abs(n - from) > 1;
+    track.scrollTo({ left: n * track.clientWidth, behavior: (reduce || wraps) ? "auto" : "smooth" });
   }
   function updateCount() {
     count.textContent = (Math.min(current(), total - 1) + 1) + " of " + total;
   }
+  function schedule() {
+    clearInterval(timer);
+    timer = null;
+    if (playing && !hovering && !focused && visible && !document.hidden) {
+      timer = setInterval(function () { go(current() + 1); }, INTERVAL);
+    }
+    // Only announce the counter when the visitor is in control
+    count.setAttribute("aria-live", playing ? "off" : "polite");
+    if (playBtn) {
+      playBtn.classList.toggle("is-paused", !playing);
+      playBtn.setAttribute("aria-label", playing ? "Pause comments" : "Play comments");
+      playBtn.setAttribute("aria-pressed", String(!playing));
+    }
+  }
 
-  carousel.querySelectorAll(".carousel-btn").forEach(function (btn) {
+  carousel.querySelectorAll(".carousel-btn[data-dir]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       go(current() + Number(btn.getAttribute("data-dir")));
+      schedule(); // restart the 3-second clock
     });
   });
+  if (playBtn) {
+    playBtn.addEventListener("click", function () { playing = !playing; schedule(); });
+  }
+
+  carousel.addEventListener("mouseenter", function () { hovering = true; schedule(); });
+  carousel.addEventListener("mouseleave", function () { hovering = false; schedule(); });
+  carousel.addEventListener("focusin", function (e) {
+    focused = e.target.matches(":focus-visible"); schedule();
+  });
+  carousel.addEventListener("focusout", function () { focused = false; schedule(); });
+  document.addEventListener("visibilitychange", schedule);
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      visible = entries[0].isIntersecting; schedule();
+    }, { threshold: 0.4 }).observe(carousel);
+  } else {
+    visible = true;
+  }
 
   var pending = false;
   track.addEventListener("scroll", function () {
@@ -119,6 +163,7 @@
   }, { passive: true });
 
   updateCount();
+  schedule();
 })();
 
 // Respect "reduce motion": stop the traveling dots in the intro diagram.
