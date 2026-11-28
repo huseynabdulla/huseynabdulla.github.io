@@ -635,9 +635,10 @@ address { font-style: normal; line-height: 1.55; }
    Wider, centered content; the opening sentence sits beside the diagram;
    lists use the extra width while body paragraphs keep a readable length. */
 @media (min-width: 87.5em) {
-  :root { --measure: 44rem; }
+  /* One shared column width, so every section lines up edge to edge */
+  :root { --measure: 58rem; }
   .content {
-    max-width: 74rem;
+    max-width: calc(var(--measure) + 8rem);
     margin-inline: auto;
     padding-inline: 4rem;
   }
@@ -648,12 +649,11 @@ address { font-style: normal; line-height: 1.55; }
     column-gap: 3.5rem;
   }
   .intro .lede { order: 1; max-width: none; }
-  .intro .tri  { order: 2; width: 100%; max-width: 30rem; margin: 0 0 0 auto; }
+  .intro .tri  { order: 2; width: 100%; max-width: 28rem; margin: 0 0 0 auto; }
 
-  .pub-body { max-width: 54rem; }
-  .honors   { max-width: 58rem; }
-  .media    { max-width: 62rem; }
-  .scene svg { max-width: 62rem; }
+  .prose p { line-height: 1.7; }
+  .pub-body, .honors, .media, .scene svg { max-width: none; }
+  .pubs, .honors, .media, .courses, .carousel, .contact-grid { max-width: var(--measure); }
 }
 
 /* ---------- Small screens ---------- */
