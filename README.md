@@ -4,7 +4,7 @@ Personal academic website of **Huseyn Abdulla, Ph.D.**, Assistant Professor and 
 
 **Visit the site:** [www.huseynabdulla.com](https://www.huseynabdulla.com)
 
-The site presents his research on retail supply chain and operations, behavioral operations management, and sustainability, together with his publications, teaching, honors, media coverage, and contact information.
+The site presents his research on retail supply chains and operations, behavioral operations management, and sustainability, together with his publications, teaching, honors, media coverage, and contact information.
 
 It is a static site built with HTML, CSS, and JavaScript and hosted on GitHub Pages.
 
