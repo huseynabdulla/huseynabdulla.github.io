@@ -167,8 +167,9 @@ a:hover { color: var(--orange-text); }
 
 .role {
   margin-top: 0.6rem;
-  font-family: var(--sans);
-  font-size: 0.78rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 0.875rem;
   line-height: 1.55;
   color: var(--rail-muted);
 }
@@ -179,8 +180,8 @@ a:hover { color: var(--orange-text); }
   position: relative;
   padding: 0.3rem 0 0.3rem 1rem;
   margin-left: -1rem;
-  font-family: var(--sans);
-  font-size: 0.9375rem;
+  font-family: var(--serif);
+  font-size: 1.0625rem;
   color: var(--rail-muted);
   text-decoration: none;
 }
@@ -200,9 +201,9 @@ a:hover { color: var(--orange-text); }
 .rail-links {
   margin-top: auto;
   display: grid;
-  gap: 0.35rem;
-  font-family: var(--sans);
-  font-size: 0.8125rem;
+  gap: 0.3rem;
+  font-family: var(--serif);
+  font-size: 0.9375rem;
 }
 .rail-links a { color: var(--rail-muted); text-decoration-thickness: 1px; }
 .rail-links a:hover { color: var(--rail-ink); }
@@ -715,7 +716,7 @@ address { font-style: normal; line-height: 1.55; }
 
   .site-nav { display: none; padding: 0.75rem 0 0.5rem; }
   .site-nav.is-open { display: block; }
-  .site-nav a { margin-left: 0; padding: 0.55rem 0 0.55rem 1rem; font-size: 1rem; }
+  .site-nav a { margin-left: 0; padding: 0.55rem 0 0.55rem 1rem; font-size: 1.0625rem; }
 
   .rail-links { display: none; }
 
