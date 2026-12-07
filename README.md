@@ -1,6 +1,6 @@
 # huseynabdulla.com
 
-Personal academic website of **Huseyn Abdulla, Ph.D.**, Assistant Professor and Roy and Audry Fancher Faculty Fellow in the Department of Supply Chain Management at the Haslam College of Business, The University of Tennessee, Knoxville.
+Personal academic website of **Huseyn Abdulla, Ph.D.**, Assistant Professor and Tom Mentzer Faculty Fellow in the Department of Supply Chain Management at the Haslam College of Business, The University of Tennessee, Knoxville.
 
 **Visit the site:** [www.huseynabdulla.com](https://www.huseynabdulla.com)
 
